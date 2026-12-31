@@ -1,0 +1,8 @@
+opencv-python>=4.8
+numpy>=1.24
+requests>=2.31
+torch>=2.1
+transformers>=4.40
+pillow>=10.0   # required by the Hugging Face image processor
+# optional: spoken commentary (--tts). Linux also needs the system package espeak-ng
+pyttsx3>=2.90

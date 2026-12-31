@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+feedback.jsonl
+commentary_output.txt
+*.wav
+*.mp4
+*.webm
