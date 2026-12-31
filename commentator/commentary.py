@@ -22,8 +22,8 @@ import time
 from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Optional, Tuple
 
-from llm_clients import CommentatorLLM, LLMUnavailable, SceneAnalyst
-from video_analyzer import ActionRecognizer, KeyMoment
+from commentator.llm_clients import CommentatorLLM, LLMUnavailable, SceneAnalyst
+from commentator.video_analyzer import ActionRecognizer, KeyMoment
 
 log = logging.getLogger("commentator.engine")
 

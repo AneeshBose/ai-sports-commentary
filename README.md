@@ -54,20 +54,30 @@ python main.py --video match.mp4 --mode live --sport football --realtime
 
 In the dashboard, upload an H.264 MP4 or WebM, choose Live or Post-Game
 Highlights, press Start, then press play on the video. Run `python main.py --help`
-or see `execution.txt` for all options (match info JSON, TTS, reference
+or see [`docs/execution.md`](docs/execution.md) for all options (match info JSON, TTS, reference
 transcript scoring, feedback file, remote Ollama via `--ollama-host`).
 
-## Files
+## Repository layout
 
-| File | Purpose |
-|------|---------|
-| `main.py` | Entry point and command-line modes |
-| `video_analyzer.py` | Motion detection, highlights, TimeSformer, colour detection, playback reader |
-| `llm_clients.py` | Streaming Ollama client, scene analyst, commentator |
-| `commentary.py` | Prompts, match state, feedback store, commentary engine |
-| `dashboard.py`, `dashboard_ui.html` | Web dashboard with playback-synced streaming |
-| `speech.py` | Optional text-to-speech |
-| `evaluation.py` | Latency and text-overlap metrics |
+```
+.
+├── main.py                      entry point (calls commentator.cli)
+├── requirements.txt
+├── docs/execution.md            all run commands and options
+└── commentator/
+    ├── cli.py                   command-line modes (highlights, live, --ui)
+    ├── video_analyzer.py        motion detection, highlights, TimeSformer, colour detection, playback reader
+    ├── llm_clients.py           streaming Ollama client, scene analyst, commentator
+    ├── commentary.py            prompts, match state, feedback store, commentary engine
+    ├── speech.py                optional text-to-speech
+    ├── evaluation.py            latency and text-overlap metrics
+    └── web/
+        ├── dashboard.py         web server with playback-synced streaming
+        └── dashboard_ui.html    dashboard page
+```
+
+Run everything from the repository root (`python main.py ...`). The dashboard can
+also be started with `python -m commentator.web.dashboard`.
 
 ## Limitations
 

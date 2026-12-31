@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Web dashboard for Sports Commentator from Video (Capstone_Project-CS[05]).
 
-Start it with ``python main.py --ui`` (or ``python dashboard.py``) and open
+Start it with ``python main.py --ui`` (or ``python -m commentator.web.dashboard``) and open
 http://localhost:8000. A zero-dependency HTTP server (Python stdlib
 ``ThreadingHTTPServer``) wraps the pipeline modules (``video_analyzer``,
 ``llm_clients``, ``commentary``, ``speech``) with:
@@ -46,11 +46,11 @@ from urllib.parse import unquote, urlparse
 import numpy as np
 import requests
 
-from commentary import CommentaryEngine, CommentaryLine, FeedbackStore, format_clock
-from evaluation import mean
-from llm_clients import CommentatorLLM, OllamaClient, SceneAnalyst, normalize_host
-from speech import SpeechSynthesizer, merge_wavs
-from video_analyzer import (ActionRecognizer, KeyMoment, LiveGate, PlaybackReader,
+from commentator.commentary import CommentaryEngine, CommentaryLine, FeedbackStore, format_clock
+from commentator.evaluation import mean
+from commentator.llm_clients import CommentatorLLM, OllamaClient, SceneAnalyst, normalize_host
+from commentator.speech import SpeechSynthesizer, merge_wavs
+from commentator.video_analyzer import (ActionRecognizer, KeyMoment, LiveGate, PlaybackReader,
                             VideoAnalyzer)
 
 log = logging.getLogger("commentator.dashboard")
@@ -1662,7 +1662,7 @@ def serve(host: str = "127.0.0.1", port: int = 8000, feedback_file: str = "feedb
 
 
 def main() -> None:
-    """Standalone entry point: ``python dashboard.py [--host ...] [--port ...]``."""
+    """Standalone entry point: ``python -m commentator.web.dashboard [--host ...] [--port ...]``."""
     p = argparse.ArgumentParser(description="Sports Commentator Web Dashboard")
     p.add_argument("--host", default="127.0.0.1",
                    help="Bind address (default: 127.0.0.1; 0.0.0.0 exposes it to the network)")
